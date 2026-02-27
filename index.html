@@ -1,0 +1,2900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume & Portfolio Builder v2.0</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css?v=2.0" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-file-alt text-3xl"></i>
+                    <h1 class="text-2xl font-bold">AI Resume & Portfolio Builder</h1>
+                </div>
+                <nav class="flex space-x-4">
+                    <button onclick="showSection('resume-builder')" class="nav-btn px-4 py-2 rounded hover:bg-white hover:bg-opacity-20 transition">
+                        <i class="fas fa-file-alt mr-2"></i>Resume Builder
+                    </button>
+                    <button onclick="showSection('portfolio')" class="nav-btn px-4 py-2 rounded hover:bg-white hover:bg-opacity-20 transition">
+                        <i class="fas fa-briefcase mr-2"></i>Portfolio
+                    </button>
+                    <button onclick="showSection('cover-letter')" class="nav-btn px-4 py-2 rounded hover:bg-white hover:bg-opacity-20 transition">
+                        <i class="fas fa-envelope mr-2"></i>Cover Letter
+                    </button>
+                    <button onclick="showSection('templates')" class="nav-btn px-4 py-2 rounded hover:bg-white hover:bg-opacity-20 transition">
+                        <i class="fas fa-palette mr-2"></i>Templates
+                    </button>
+                    <button onclick="showSection('analytics')" class="nav-btn px-4 py-2 rounded hover:bg-white hover:bg-opacity-20 transition" id="analytics-nav" style="display: none;">
+                        <i class="fas fa-chart-line mr-2"></i>Analytics
+                    </button>
+                    <button onclick="showSection('login')" class="nav-btn px-4 py-2 rounded hover:bg-white hover:bg-opacity-20 transition" id="login-nav">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </button>
+                    <button onclick="logout()" class="nav-btn px-4 py-2 rounded hover:bg-white hover:bg-opacity-20 transition" id="logout-nav" style="display: none;">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Resume Builder Section -->
+        <section id="resume-builder" class="content-section">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Form Section -->
+                    <div class="bg-white rounded-lg shadow-md p-8">
+                        <h2 class="text-2xl font-bold mb-6 text-gray-800">
+                            <i class="fas fa-user-edit mr-2 text-blue-600"></i>Personal Information
+                        </h2>
+                        
+                        <form id="resume-form">
+                            <!-- Personal Information -->
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                        <input type="text" id="fullName" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="John Doe">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                        <input type="email" id="email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="your.email@example.com">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                                        <input type="tel" id="phone" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="+1 234 567 8900">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Professional Title</label>
+                                        <div class="relative">
+                                            <select id="title-select" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" onchange="handleTitleChange()">
+                                                <option value="">Select Professional Title...</option>
+                                                <option value="Software Engineer">Software Engineer</option>
+                                                <option value="Data Scientist">Data Scientist</option>
+                                                <option value="Product Manager">Product Manager</option>
+                                                <option value="UX/UI Designer">UX/UI Designer</option>
+                                                <option value="Web Developer">Web Developer</option>
+                                                <option value="Mobile Developer">Mobile Developer</option>
+                                                <option value="DevOps Engineer">DevOps Engineer</option>
+                                                <option value="Cloud Architect">Cloud Architect</option>
+                                                <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                                                <option value="Business Analyst">Business Analyst</option>
+                                                <option value="Project Manager">Project Manager</option>
+                                                <option value="Marketing Manager">Marketing Manager</option>
+                                                <option value="Sales Manager">Sales Manager</option>
+                                                <option value="HR Manager">HR Manager</option>
+                                                <option value="Financial Analyst">Financial Analyst</option>
+                                                <option value="Consultant">Consultant</option>
+                                                <option value="Senior Software Engineer">Senior Software Engineer</option>
+                                                <option value="Lead Developer">Lead Developer</option>
+                                                <option value="Technical Lead">Technical Lead</option>
+                                                <option value="Full Stack Developer">Full Stack Developer</option>
+                                                <option value="Frontend Developer">Frontend Developer</option>
+                                                <option value="Backend Developer">Backend Developer</option>
+                                                <option value="Junior Developer">Junior Developer</option>
+                                                <option value="Intern">Intern</option>
+                                                <option value="custom">Custom Profession...</option>
+                                            </select>
+                                            <input type="text" id="title" class="hidden w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2" placeholder="Enter your custom profession">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Professional Summary</label>
+                                    <textarea id="summary" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="A brief summary of your professional background and key achievements..."></textarea>
+                                    <div class="flex justify-between items-center mt-2">
+                                        <button type="button" onclick="generateSummary()" class="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200">
+                                            <i class="fas fa-magic mr-1"></i>Generate with AI
+                                        </button>
+                                        <button type="button" onclick="clearSummary()" class="text-red-600 hover:text-red-800 font-medium transition-colors duration-200">
+                                            <i class="fas fa-trash mr-1"></i>Delete
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Experience -->
+                            <div class="mb-6">
+                                <h3 class="text-xl font-semibold mb-4 text-gray-800">
+                                    <i class="fas fa-briefcase mr-2 text-blue-600"></i>Work Experience
+                                </h3>
+                                <div id="experience-list" class="space-y-4">
+                                    <div class="experience-item border border-gray-200 rounded-lg p-4">
+                                        <div class="grid grid-cols-2 gap-4 mb-3">
+                                            <input type="text" placeholder="Job Title" class="job-title w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <input type="text" placeholder="Company" class="company w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-4 mb-3">
+                                            <input type="text" placeholder="Start Date" class="start-date w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <input type="text" placeholder="End Date" class="end-date w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <textarea placeholder="Job Description & Achievements" class="job-desc w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3"></textarea>
+                                        <div class="flex space-x-2 mt-2">
+                                            <button type="button" onclick="suggestJobDescription(this)" class="text-sm text-purple-600 hover:text-purple-800">
+                                                <i class="fas fa-lightbulb mr-1"></i>Suggest Description
+                                            </button>
+                                            <button type="button" onclick="removeExperience(this)" class="text-sm text-red-600 hover:text-red-800">
+                                                <i class="fas fa-trash mr-1"></i>Remove
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="addExperience()" class="mt-3 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+                                    <i class="fas fa-plus mr-2"></i>Add Experience
+                                </button>
+                            </div>
+                            
+                            <!-- Education -->
+                            <div class="mb-6">
+                                <h3 class="text-xl font-semibold mb-4 text-gray-800">
+                                    <i class="fas fa-graduation-cap mr-2 text-blue-600"></i>Education
+                                </h3>
+                                <div id="education-list" class="space-y-4">
+                                    <div class="education-item border border-gray-200 rounded-lg p-4">
+                                        <div class="grid grid-cols-2 gap-4 mb-3">
+                                            <input type="text" placeholder="Degree" class="degree w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <input type="text" placeholder="Institution" class="institution w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <input type="text" placeholder="Start Year" class="edu-start w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <input type="text" placeholder="End Year" class="edu-end w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="addEducation()" class="mt-3 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+                                    <i class="fas fa-plus mr-2"></i>Add Education
+                                </button>
+                            </div>
+                            
+                            <!-- Skills -->
+                            <div class="mb-6">
+                                <h3 class="text-xl font-semibold mb-4 text-gray-800">
+                                    <i class="fas fa-cogs mr-2 text-blue-600"></i>Skills
+                                </h3>
+                                <div class="space-y-3">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Technical Skills</label>
+                                        <input type="text" id="technical-skills" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="JavaScript, Python, React, Node.js">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Soft Skills</label>
+                                        <input type="text" id="soft-skills" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Leadership, Communication, Problem-solving">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Certificates Section -->
+                            <div class="mb-6">
+                                <h3 class="text-xl font-semibold mb-4 text-gray-800">
+                                    <i class="fas fa-certificate mr-2 text-blue-600"></i>Certificates
+                                </h3>
+                                <div id="certificate-list" class="space-y-4">
+                                    <div class="certificate-item border border-gray-200 rounded-lg p-4">
+                                        <div class="grid grid-cols-2 gap-4 mb-3">
+                                            <input type="text" placeholder="Certificate Name" class="certificate-name w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <input type="text" placeholder="Issuing Organization" class="certificate-issuer w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-4 mb-3">
+                                            <input type="text" placeholder="Issue Date" class="certificate-date w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <input type="text" placeholder="Expiry Date (Optional)" class="certificate-expiry w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <textarea placeholder="Certificate ID or URL (Optional)" class="certificate-id w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" rows="2"></textarea>
+                                        <div class="flex space-x-2 mt-2">
+                                            <button type="button" onclick="removeCertificate(this)" class="text-sm text-red-600 hover:text-red-800">
+                                                <i class="fas fa-trash mr-1"></i>Remove
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="addCertificate()" class="mt-3 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+                                    <i class="fas fa-plus mr-2"></i>Add Certificate
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Resume Preview Section -->
+                    <div class="bg-white rounded-lg shadow-md p-8">
+                        <h2 class="text-2xl font-bold mb-6 text-gray-800">
+                            <i class="fas fa-eye mr-2 text-blue-600"></i>Resume Preview
+                        </h2>
+                        
+                        <div id="resume-preview" class="border border-gray-200 rounded-lg p-6 bg-white" style="min-height: 800px; overflow: visible; page-break-inside: avoid; width: 100%; max-width: 210mm;">
+                            <!-- Resume content will be dynamically generated here -->
+                            <div class="text-center text-gray-500 py-12">
+                                <i class="fas fa-file-alt text-6xl mb-4"></i>
+                                <p>Start filling in form to see your resume preview</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Export and Print Buttons -->
+                        <div class="mt-6 space-x-2">
+                            <button onclick="exportPrintPDF()" class="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition">
+                                <i class="fas fa-print mr-2"></i>Print to PDF
+                            </button>
+                        </div>
+                        
+                        <style>
+                        .resume-preview {
+                            font-family: Arial, sans-serif;
+                            line-height: 1.6;
+                            color: #333;
+                            background: white;
+                            padding: 40px;
+                            border-radius: 8px;
+                            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+                            min-height: 800px;
+                            overflow: visible !important;
+                            page-break-inside: avoid;
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                            width: 100% !important;
+                            max-width: 210mm !important;
+                            height: auto !important;
+                            max-height: none !important;
+                            position: relative !important;
+                        }
+                        
+                        .resume-preview * {
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                            overflow: visible !important;
+                        }
+                        
+                        @media print {
+                            .resume-preview {
+                                box-shadow: none !important;
+                                border: none !important;
+                                padding: 20px !important;
+                                margin: 0 !important;
+                                background: white !important;
+                                overflow: visible !important;
+                                width: 100% !important;
+                                max-width: none !important;
+                                height: auto !important;
+                                max-height: none !important;
+                                position: relative !important;
+                            }
+                            
+                            .resume-preview * {
+                                overflow: visible !important;
+                                page-break-inside: avoid;
+                                page-break-after: auto;
+                            }
+                            
+                            .resume-section {
+                                page-break-inside: avoid;
+                                page-break-after: auto;
+                                margin-bottom: 20px;
+                            }
+                            
+                            .resume-item {
+                                page-break-inside: avoid;
+                                page-break-after: auto;
+                            }
+                        }
+                        
+                        .resume-header {
+                            text-align: center;
+                            border-bottom: 2px solid #3B82F6;
+                            padding-bottom: 20px;
+                            margin-bottom: 20px;
+                        }
+                        
+                        .resume-header.classic {
+                            border-bottom: 3px double #1F2937;
+                            text-align: left;
+                            padding-bottom: 15px;
+                        }
+                        
+                        .resume-header.classic .resume-name {
+                            margin-bottom: 5px;
+                        }
+                        
+                        .resume-header.classic .resume-title {
+                            margin-bottom: 5px;
+                        }
+                        
+                        .resume-name {
+                            font-size: 2.5em;
+                            font-weight: bold;
+                            color: #1F2937;
+                            margin: 0 0 10px 0;
+                        }
+                        
+                        .resume-header.classic .resume-name {
+                            font-size: 2.2em;
+                            color: #000;
+                            text-transform: uppercase;
+                            letter-spacing: 1px;
+                        }
+                        
+                        .resume-title {
+                            font-size: 1.2em;
+                            color: #6B7280;
+                            margin: 0 0 10px 0;
+                        }
+                        
+                        .resume-header.classic .resume-title {
+                            color: #374151;
+                            font-style: italic;
+                        }
+                        
+                        .resume-contact {
+                            font-size: 0.9em;
+                            color: #6B7280;
+                        }
+                        
+                        .resume-header.classic .resume-contact {
+                            color: #4B5563;
+                            font-size: 0.85em;
+                        }
+                        
+                        .resume-contact span {
+                            margin: 0 15px;
+                        }
+                        
+                        .resume-header.classic .resume-contact span {
+                            margin: 0 20px 0 0;
+                        }
+                        
+                        /* Digital Template Styles */
+                        .resume-header.digital {
+                            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                            color: white;
+                            padding: 30px;
+                            border-radius: 15px;
+                            margin-bottom: 30px;
+                            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                        }
+                        
+                        .digital-header-content {
+                            display: flex;
+                            align-items: center;
+                            gap: 20px;
+                        }
+                        
+                        .digital-avatar {
+                            width: 80px;
+                            height: 80px;
+                            background: rgba(255,255,255,0.2);
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 2em;
+                        }
+                        
+                        .digital-info {
+                            flex: 1;
+                        }
+                        
+                        .resume-header.digital .resume-name {
+                            font-size: 2.5em;
+                            margin-bottom: 5px;
+                            color: white;
+                            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                        }
+                        
+                        .resume-header.digital .resume-title {
+                            font-size: 1.2em;
+                            margin-bottom: 15px;
+                            color: rgba(255,255,255,0.9);
+                        }
+                        
+                        .resume-contact.digital {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 15px;
+                            color: rgba(255,255,255,0.9);
+                        }
+                        
+                        .resume-contact.digital span {
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            background: rgba(255,255,255,0.1);
+                            padding: 8px 12px;
+                            border-radius: 20px;
+                            font-size: 0.9em;
+                        }
+                        
+                        .resume-section.digital {
+                            background: #f8fafc;
+                            border-left: 4px solid #667eea;
+                            padding: 25px;
+                            margin-bottom: 25px;
+                            border-radius: 0 10px 10px 0;
+                            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+                        }
+                        
+                        .resume-section-title.digital {
+                            color: #667eea;
+                            font-size: 1.4em;
+                            margin-bottom: 20px;
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                        }
+                        
+                        .resume-section-title.digital i {
+                            background: #667eea;
+                            color: white;
+                            width: 35px;
+                            height: 35px;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 0.8em;
+                        }
+                        
+                        .digital-summary {
+                            background: white;
+                            padding: 20px;
+                            border-radius: 10px;
+                            margin-bottom: 20px;
+                        }
+                        
+                        .digital-stats {
+                            display: flex;
+                            gap: 15px;
+                            margin-top: 15px;
+                        }
+                        
+                        .stat-item {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            gap: 5px;
+                            background: #f1f5f9;
+                            padding: 15px;
+                            border-radius: 10px;
+                            flex: 1;
+                        }
+                        
+                        .stat-item i {
+                            color: #667eea;
+                            font-size: 1.2em;
+                        }
+                        
+                        .stat-item span {
+                            font-size: 0.8em;
+                            color: #64748b;
+                            font-weight: 600;
+                        }
+                        
+                        .resume-item.digital {
+                            background: white;
+                            padding: 20px;
+                            margin-bottom: 20px;
+                            border-radius: 10px;
+                            border: 1px solid #e2e8f0;
+                            transition: all 0.3s ease;
+                        }
+                        
+                        .resume-item.digital:hover {
+                            transform: translateY(-2px);
+                            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+                        }
+                        
+                        .digital-item-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            margin-bottom: 15px;
+                            flex-wrap: wrap;
+                            gap: 20px;
+                        }
+                        
+                        .digital-item-info {
+                            flex: 1;
+                            min-width: 250px;
+                        }
+                        
+                        .resume-item.digital .resume-item-title {
+                            color: #1e293b;
+                            font-size: 1.2em;
+                            margin-bottom: 5px;
+                        }
+                        
+                        .resume-item.digital .resume-item-company {
+                            color: #64748b;
+                            font-size: 1em;
+                            margin-bottom: 10px;
+                        }
+                        
+                        .digital-tech-stack {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 8px;
+                            margin-bottom: 10px;
+                        }
+                        
+                        .tech-badge {
+                            background: #667eea;
+                            color: white;
+                            padding: 4px 8px;
+                            border-radius: 15px;
+                            font-size: 0.75em;
+                            font-weight: 500;
+                        }
+                        
+                        .resume-item-date.digital {
+                            background: #f1f5f9;
+                            color: #64748b;
+                            padding: 8px 12px;
+                            border-radius: 20px;
+                            font-size: 0.85em;
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            white-space: nowrap;
+                        }
+                        
+                        .resume-item-description.digital p {
+                            margin-bottom: 10px;
+                            line-height: 1.6;
+                            color: #374151;
+                        }
+                        
+                        .digital-education-focus {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 8px;
+                            margin-bottom: 10px;
+                        }
+                        
+                        .focus-badge {
+                            background: #10b981;
+                            color: white;
+                            padding: 4px 8px;
+                            border-radius: 12px;
+                            font-size: 0.75em;
+                        }
+                        
+                        .digital-skills {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            gap: 20px;
+                        }
+                        
+                        .skills-category h3 {
+                            color: #1e293b;
+                            margin-bottom: 15px;
+                            font-size: 1.1em;
+                        }
+                        
+                        .digital-skill-tags {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 10px;
+                        }
+                        
+                        .digital-skill-tag {
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                            color: white;
+                            padding: 8px 12px;
+                            border-radius: 20px;
+                            font-size: 0.85em;
+                            font-weight: 500;
+                            transition: all 0.3s ease;
+                        }
+                        
+                        .digital-skill-tag:hover {
+                            transform: translateY(-2px);
+                            box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+                        }
+                        
+                        .digital-cert-id {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 8px;
+                            background: #fef3c7;
+                            color: #d97706;
+                            padding: 6px 10px;
+                            border-radius: 15px;
+                            font-size: 0.8em;
+                            margin-top: 10px;
+                        }
+                        
+                        .digital-footer {
+                            text-align: center;
+                            margin-top: 40px;
+                            padding: 20px;
+                            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                            color: white;
+                            border-radius: 10px;
+                        }
+                        
+                        .digital-signature p {
+                            margin-bottom: 5px;
+                            font-weight: 500;
+                        }
+                        
+                        .digital-signature small {
+                            opacity: 0.8;
+                            font-size: 0.85em;
+                        }
+                        
+                        /* Executive Template Styles */
+                        .resume-header.executive {
+                            background: linear-gradient(135deg, #1e3a8a 0%, #2c5282 100%);
+                            color: white;
+                            padding: 40px;
+                            border-radius: 0;
+                            margin-bottom: 30px;
+                            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+                            position: relative;
+                        }
+                        
+                        .executive-header-content {
+                            display: flex;
+                            align-items: center;
+                            gap: 30px;
+                        }
+                        
+                        .executive-name-section {
+                            flex: 1;
+                        }
+                        
+                        .resume-header.executive .resume-name {
+                            font-size: 2.8em;
+                            margin-bottom: 8px;
+                            color: white;
+                            text-shadow: 0 3px 6px rgba(0,0,0,0.3);
+                            font-weight: 700;
+                        }
+                        
+                        .resume-header.executive .resume-title {
+                            font-size: 1.3em;
+                            margin-bottom: 15px;
+                            color: rgba(255,255,255,0.9);
+                            font-weight: 300;
+                        }
+                        
+                        .executive-contact-section {
+                            flex: 1;
+                        }
+                        
+                        .resume-header.executive .resume-contact {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 12px;
+                            color: rgba(255,255,255,0.9);
+                        }
+                        
+                        .resume-header.executive .resume-contact span {
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            background: rgba(255,255,255,0.1);
+                            padding: 8px 16px;
+                            border-radius: 20px;
+                            font-size: 0.9em;
+                        }
+                        
+                        .resume-section.executive {
+                            background: #f8fafc;
+                            border-left: 5px solid #1e3a8a;
+                            padding: 30px;
+                            margin-bottom: 30px;
+                            border-radius: 0 15px 15px 0;
+                            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+                        }
+                        
+                        .resume-section-title.executive {
+                            color: #1e3a8a;
+                            font-size: 1.5em;
+                            font-weight: 700;
+                            margin-bottom: 25px;
+                            text-transform: uppercase;
+                            letter-spacing: 2px;
+                            display: flex;
+                            align-items: center;
+                            gap: 12px;
+                        }
+                        
+                        .executive-summary-content {
+                            background: white;
+                            padding: 25px;
+                            border-radius: 10px;
+                            margin-bottom: 25px;
+                        }
+                        
+                        .executive-highlights {
+                            display: flex;
+                            gap: 20px;
+                            margin-top: 20px;
+                        }
+                        
+                        .highlight-item {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            background: #f1f5f9;
+                            padding: 15px 20px;
+                            border-radius: 10px;
+                            flex: 1;
+                        }
+                        
+                        .highlight-item i {
+                            color: #1e3a8a;
+                            font-size: 1.2em;
+                        }
+                        
+                        .highlight-item span {
+                            font-weight: 600;
+                            color: #374151;
+                        }
+                        
+                        .executive-item-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            margin-bottom: 20px;
+                            flex-wrap: wrap;
+                            gap: 20px;
+                        }
+                        
+                        .executive-position {
+                            flex: 2;
+                            min-width: 250px;
+                        }
+                        
+                        .executive-duration {
+                            text-align: right;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-end;
+                            gap: 8px;
+                        }
+                        
+                        .duration-badge {
+                            background: #1e3a8a;
+                            color: white;
+                            padding: 4px 12px;
+                            border-radius: 15px;
+                            font-size: 0.75em;
+                            font-weight: 600;
+                        }
+                        
+                        .executive-achievements {
+                            display: flex;
+                            gap: 25px;
+                        }
+                        
+                        .achievement-metrics {
+                            display: flex;
+                            gap: 15px;
+                        }
+                        
+                        .metric-item {
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            background: #f1f5f9;
+                            padding: 12px 16px;
+                            border-radius: 8px;
+                        }
+                        
+                        .metric-item i {
+                            color: #1e3a8a;
+                            font-size: 1em;
+                        }
+                        
+                        .metric-item span {
+                            font-weight: 600;
+                            color: #374151;
+                            font-size: 0.85em;
+                        }
+                        
+                        .executive-skills-grid {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            gap: 30px;
+                        }
+                        
+                        .skills-category.executive {
+                            background: white;
+                            padding: 20px;
+                            border-radius: 10px;
+                        }
+                        
+                        .skills-category.executive h3 {
+                            color: #1e3a8a;
+                            margin-bottom: 15px;
+                            font-size: 1.1em;
+                            font-weight: 600;
+                        }
+                        
+                        .executive-skill-tags {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 10px;
+                        }
+                        
+                        .executive-skill-tag {
+                            background: #1e3a8a;
+                            color: white;
+                            padding: 8px 16px;
+                            border-radius: 20px;
+                            font-weight: 500;
+                            font-size: 0.85em;
+                        }
+                        
+                        .executive-education-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            margin-bottom: 15px;
+                        }
+                        
+                        .executive-degree {
+                            flex: 2;
+                            min-width: 250px;
+                        }
+                        
+                        .executive-education-date {
+                            text-align: right;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-end;
+                            gap: 8px;
+                        }
+                        
+                        .education-type {
+                            background: #1e3a8a;
+                            color: white;
+                            padding: 4px 12px;
+                            border-radius: 15px;
+                            font-size: 0.75em;
+                            font-weight: 600;
+                        }
+                        
+                        .executive-cert-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                        }
+                        
+                        .executive-cert-info {
+                            flex: 2;
+                            min-width: 250px;
+                        }
+                        
+                        .executive-cert-date {
+                            text-align: right;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-end;
+                            gap: 8px;
+                        }
+                        
+                        .executive-cert-id {
+                            background: #f1f5f9;
+                            color: #1e3a8a;
+                            padding: 6px 12px;
+                            border-radius: 8px;
+                            font-size: 0.8em;
+                            margin-top: 10px;
+                        }
+                        
+                        .cert-level {
+                            background: #1e3a8a;
+                            color: white;
+                            padding: 4px 12px;
+                            border-radius: 15px;
+                            font-size: 0.75em;
+                            font-weight: 600;
+                        }
+                        
+                        /* Technical Template Styles */
+                        .resume-header.technical {
+                            background: #1a1a2e;
+                            color: #00ff41;
+                            padding: 30px;
+                            border-radius: 0;
+                            font-family: 'Courier New', monospace;
+                            position: relative;
+                            overflow: hidden;
+                        }
+                        
+                        .technical-header-content {
+                            display: flex;
+                            align-items: stretch;
+                            gap: 20px;
+                        }
+                        
+                        .technical-code-section {
+                            display: flex;
+                            align-items: center;
+                            gap: 15px;
+                            background: rgba(0,255,0,0.1);
+                            padding: 20px;
+                            border-radius: 8px;
+                            margin-bottom: 20px;
+                        }
+                        
+                        .code-bracket {
+                            font-size: 1.5em;
+                            font-weight: bold;
+                            color: #00ff41;
+                        }
+                        
+                        .technical-name {
+                            flex: 1;
+                        }
+                        
+                        .resume-header.technical .resume-name {
+                            font-size: 2.2em;
+                            margin-bottom: 5px;
+                            color: #00ff41;
+                            text-shadow: 0 0 10px rgba(0,255,0,0.5);
+                        }
+                        
+                        .resume-header.technical .resume-title {
+                            font-size: 1.1em;
+                            margin-bottom: 15px;
+                            color: #00ff41;
+                            opacity: 0.9;
+                        }
+                        
+                        .technical-contact {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 12px;
+                            color: #00ff41;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .contact-line {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            background: rgba(0,255,0,0.05);
+                            padding: 8px 12px;
+                            border-radius: 4px;
+                            border-left: 3px solid #00ff41;
+                        }
+                        
+                        .contact-label {
+                            font-weight: bold;
+                            color: #00ff41;
+                            min-width: 80px;
+                        }
+                        
+                        .contact-value {
+                            color: #00ff41;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .resume-section.technical {
+                            background: #0d1117;
+                            color: #e2e8f0;
+                            padding: 30px;
+                            margin-bottom: 25px;
+                            border-radius: 8px;
+                            border: 1px solid #00ff41;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .resume-section-title.technical {
+                            color: #00ff41;
+                            font-size: 1.4em;
+                            margin-bottom: 20px;
+                            font-weight: bold;
+                            display: flex;
+                            align-items: center;
+                            gap: 12px;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .section-icon {
+                            background: #00ff41;
+                            color: #0d1117;
+                            width: 30px;
+                            height: 30px;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 1.2em;
+                        }
+                        
+                        .technical-summary-content {
+                            background: rgba(0,255,0,0.05);
+                            padding: 20px;
+                            border-radius: 8px;
+                            margin-bottom: 20px;
+                        }
+                        
+                        .code-block {
+                            background: #0d1117;
+                            padding: 15px;
+                            border-radius: 4px;
+                            border-left: 3px solid #00ff41;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .code-line {
+                            color: #00ff41;
+                            margin-bottom: 10px;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .technical-stats {
+                            display: grid;
+                            grid-template-columns: repeat(3, 1fr);
+                            gap: 15px;
+                            margin-top: 20px;
+                        }
+                        
+                        .stat-box {
+                            background: rgba(0,255,0,0.05);
+                            padding: 20px;
+                            border-radius: 8px;
+                            text-align: center;
+                            border: 1px solid #00ff41;
+                        }
+                        
+                        .stat-number {
+                            font-size: 2em;
+                            font-weight: bold;
+                            color: #00ff41;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .stat-label {
+                            font-size: 0.8em;
+                            color: #e2e8f0;
+                            margin-top: 5px;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .technical-item-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            margin-bottom: 20px;
+                            flex-wrap: wrap;
+                            gap: 20px;
+                        }
+                        
+                        .project-number {
+                            background: #00ff41;
+                            color: #0d1117;
+                            width: 40px;
+                            height: 40px;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-weight: bold;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .technical-position {
+                            flex: 2;
+                            min-width: 250px;
+                        }
+                        
+                        .position-title {
+                            font-weight: bold;
+                            color: #00ff41;
+                            margin-bottom: 5px;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .company-name {
+                            color: #e2e8f0;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .tech-stack {
+                            display: flex;
+                            gap: 8px;
+                            margin-top: 10px;
+                        }
+                        
+                        .tech-icon {
+                            background: #00ff41;
+                            color: #0d1117;
+                            width: 25px;
+                            height: 25px;
+                            border-radius: 4px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 0.8em;
+                            font-weight: bold;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .technical-timeline {
+                            display: flex;
+                            align-items: center;
+                            gap: 15px;
+                        }
+                        
+                        .timeline-dot {
+                            width: 12px;
+                            height: 12px;
+                            background: #00ff41;
+                            border-radius: 50%;
+                            border: 2px solid #0d1117;
+                        }
+                        
+                        .timeline-date {
+                            color: #00ff41;
+                            font-weight: bold;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .technical-description {
+                            background: rgba(0,255,0,0.05);
+                            padding: 20px;
+                            border-radius: 8px;
+                            border-left: 3px solid #00ff41;
+                        }
+                        
+                        .code-snippet {
+                            background: #0d1117;
+                            padding: 15px;
+                            border-radius: 4px;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .code-comment {
+                            color: #00ff41;
+                            opacity: 0.7;
+                            margin-bottom: 10px;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .code-content {
+                            color: #e2e8f0;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .tech-used {
+                            margin-top: 15px;
+                        }
+                        
+                        .tech-label {
+                            font-weight: bold;
+                            color: #00ff41;
+                            margin-bottom: 8px;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .tech-badges {
+                            display: flex;
+                            gap: 8px;
+                            flex-wrap: wrap;
+                        }
+                        
+                        .tech-badge {
+                            background: rgba(0,255,0,0.1);
+                            color: #00ff41;
+                            padding: 4px 8px;
+                            border-radius: 4px;
+                            font-size: 0.75em;
+                            font-weight: bold;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        /* Academic Template Styles */
+                        .resume-header.academic {
+                            background: linear-gradient(135deg, #1e40af 0%, #3730a3 100%);
+                            color: white;
+                            padding: 40px;
+                            border-radius: 0;
+                            position: relative;
+                            overflow: hidden;
+                        }
+                        
+                        .academic-header-content {
+                            display: flex;
+                            align-items: center;
+                            gap: 30px;
+                        }
+                        
+                        .academic-name-section {
+                            flex: 1;
+                        }
+                        
+                        .resume-header.academic .resume-name {
+                            font-size: 2.5em;
+                            margin-bottom: 8px;
+                            color: white;
+                            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                        }
+                        
+                        .resume-header.academic .resume-title {
+                            font-size: 1.2em;
+                            margin-bottom: 15px;
+                            color: rgba(255,255,255,0.9);
+                            font-weight: 300;
+                        }
+                        
+                        .academic-credentials {
+                            display: flex;
+                            gap: 15px;
+                            margin-top: 10px;
+                        }
+                        
+                        .credential-badge {
+                            background: rgba(255,255,255,0.2);
+                            color: white;
+                            padding: 6px 12px;
+                            border-radius: 20px;
+                            font-size: 0.8em;
+                            font-weight: 600;
+                        }
+                        
+                        .academic-contact {
+                            display: flex;
+                            gap: 20px;
+                        }
+                        
+                        .contact-item {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            background: rgba(255,255,255,0.1);
+                            padding: 10px 16px;
+                            border-radius: 20px;
+                        }
+                        
+                        .contact-item i {
+                            color: white;
+                            font-size: 1.1em;
+                        }
+                        
+                        .contact-item span {
+                            color: white;
+                            font-family: 'Georgia', serif;
+                        }
+                        
+                        .resume-section.academic {
+                            background: #f8fafc;
+                            border-left: 5px solid #1e40af;
+                            padding: 30px;
+                            margin-bottom: 25px;
+                            border-radius: 0 15px 15px 0;
+                            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+                        }
+                        
+                        .resume-section-title.academic {
+                            color: #1e40af;
+                            font-size: 1.4em;
+                            margin-bottom: 20px;
+                            font-weight: 700;
+                            display: flex;
+                            align-items: center;
+                            gap: 12px;
+                        }
+                        
+                        .section-icon.academic {
+                            background: #1e40af;
+                            color: white;
+                            width: 35px;
+                            height: 35px;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 1.2em;
+                        }
+                        
+                        .academic-summary-content {
+                            background: white;
+                            padding: 25px;
+                            border-radius: 10px;
+                            margin-bottom: 20px;
+                        }
+                        
+                        .research-objectives {
+                            margin-bottom: 20px;
+                        }
+                        
+                        .research-areas {
+                            display: flex;
+                            gap: 20px;
+                        }
+                        
+                        .area-item {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            background: #f1f5f9;
+                            padding: 15px 20px;
+                            border-radius: 10px;
+                            flex: 1;
+                        }
+                        
+                        .area-icon {
+                            font-size: 1.5em;
+                        }
+                        
+                        .area-text {
+                            font-weight: 600;
+                            color: #374151;
+                        }
+                        
+                        .academic-item-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            margin-bottom: 20px;
+                            flex-wrap: wrap;
+                            gap: 20px;
+                        }
+                        
+                        .experience-number {
+                            background: #1e40af;
+                            color: white;
+                            width: 40px;
+                            height: 40px;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-weight: bold;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .academic-position {
+                            flex: 2;
+                            min-width: 250px;
+                        }
+                        
+                        .position-details {
+                            flex: 1;
+                        }
+                        
+                        .research-type {
+                            background: #1e40af;
+                            color: white;
+                            padding: 4px 12px;
+                            border-radius: 15px;
+                            font-size: 0.75em;
+                            font-weight: 600;
+                        }
+                        
+                        .academic-timeline {
+                            display: flex;
+                            align-items: center;
+                            gap: 15px;
+                        }
+                        
+                        .timeline-dot.academic {
+                            width: 12px;
+                            height: 12px;
+                            background: #1e40af;
+                            border-radius: 50%;
+                            border: 2px solid #3730a3;
+                        }
+                        
+                        .timeline-date {
+                            color: #1e40af;
+                            font-weight: bold;
+                            font-family: 'Georgia', serif;
+                        }
+                        
+                        .academic-description {
+                            background: white;
+                            padding: 20px;
+                            border-radius: 8px;
+                            border-left: 3px solid #1e40af;
+                        }
+                        
+                        .research-content {
+                            flex: 1;
+                        }
+                        
+                        .content-title {
+                            font-weight: 600;
+                            color: #1e40af;
+                            margin-bottom: 8px;
+                        }
+                        
+                        .content-text {
+                            color: #374151;
+                            line-height: 1.6;
+                        }
+                        
+                        .research-metrics {
+                            display: flex;
+                            gap: 15px;
+                            margin-top: 15px;
+                        }
+                        
+                        .metric-item.academic {
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            background: #f1f5f9;
+                            padding: 12px 16px;
+                            border-radius: 8px;
+                        }
+                        
+                        .metric-item.academic i {
+                            color: #1e40af;
+                            font-size: 1.1em;
+                        }
+                        
+                        .metric-item.academic span {
+                            font-weight: 600;
+                            color: #374151;
+                            font-size: 0.85em;
+                        }
+                        
+                        .academic-education-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            margin-bottom: 15px;
+                        }
+                        
+                        .degree-number {
+                            background: #1e40af;
+                            color: white;
+                            width: 40px;
+                            height: 40px;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-weight: bold;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .academic-degree {
+                            flex: 2;
+                            min-width: 250px;
+                        }
+                        
+                        .degree-details {
+                            flex: 1;
+                        }
+                        
+                        .education-period {
+                            text-align: right;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-end;
+                            gap: 8px;
+                        }
+                        
+                        .period-dates.academic {
+                            color: #1e40af;
+                            font-weight: bold;
+                            font-family: 'Georgia', serif;
+                        }
+                        
+                        .education-level {
+                            background: #1e40af;
+                            color: white;
+                            padding: 4px 12px;
+                            border-radius: 15px;
+                            font-size: 0.75em;
+                            font-weight: 600;
+                        }
+                        
+                        .academic-cert-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                        }
+                        
+                        .cert-number.academic {
+                            background: #1e40af;
+                            color: white;
+                            width: 40px;
+                            height: 40px;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-weight: bold;
+                            font-family: 'Courier New', monospace;
+                        }
+                        
+                        .cert-id.academic {
+                            background: #f1f5f9;
+                            color: #1e40af;
+                            padding: 6px 12px;
+                            border-radius: 8px;
+                            font-size: 0.8em;
+                            margin-top: 10px;
+                        }
+                        
+                        .cert-validity {
+                            text-align: right;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-end;
+                            gap: 8px;
+                        }
+                        
+                        .validity-dates.academic {
+                            color: #1e40af;
+                            font-weight: bold;
+                            font-family: 'Georgia', serif;
+                        }
+                        
+                        .validity-status.academic {
+                            background: #1e40af;
+                            color: white;
+                            padding: 4px 12px;
+                            border-radius: 15px;
+                            font-size: 0.75em;
+                            font-weight: 600;
+                        }
+                        
+                        .academic-skills-grid {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            gap: 25px;
+                        }
+                        
+                        .skills-category.academic {
+                            background: white;
+                            padding: 20px;
+                            border-radius: 10px;
+                        }
+                        
+                        .skills-category.academic h3 {
+                            color: #1e40af;
+                            margin-bottom: 15px;
+                            font-size: 1.1em;
+                            font-weight: 600;
+                        }
+                        
+                        .academic-skill-list {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 12px;
+                        }
+                        
+                        .academic-skill-item {
+                            display: flex;
+                            align-items: center;
+                            gap: 12px;
+                            background: #f1f5f9;
+                            padding: 15px 20px;
+                            border-radius: 10px;
+                            flex: 1;
+                        }
+                        
+                        .skill-icon.academic {
+                            font-size: 1.3em;
+                        }
+                        
+                        .skill-details {
+                            flex: 1;
+                        }
+                        
+                        .skill-name {
+                            font-weight: 600;
+                            color: #1e40af;
+                            margin-bottom: 4px;
+                        }
+                        
+                        .skill-level {
+                            background: #1e40af;
+                            color: white;
+                            padding: 4px 8px;
+                            border-radius: 12px;
+                            font-size: 0.75em;
+                            font-weight: 600;
+                        }
+                        
+                        /* Minimal Template Styles */
+                        .resume-header.minimal {
+                            background: white;
+                            color: #000;
+                            padding: 60px 40px;
+                            border-bottom: 1px solid #000;
+                            text-align: center;
+                        }
+                        
+                        .minimal-header-content {
+                            max-width: 600px;
+                            margin: 0 auto;
+                        }
+                        
+                        .minimal-name {
+                            font-size: 3em;
+                            font-weight: 300;
+                            margin-bottom: 10px;
+                            letter-spacing: 2px;
+                        }
+                        
+                        .minimal-title {
+                            font-size: 1.2em;
+                            color: #666;
+                            margin-bottom: 20px;
+                            font-weight: 400;
+                        }
+                        
+                        .minimal-contact {
+                            display: flex;
+                            justify-content: center;
+                            gap: 30px;
+                            margin-bottom: 30px;
+                        }
+                        
+                        .minimal-contact span {
+                            font-size: 0.9em;
+                            color: #666;
+                        }
+                        
+                        .resume-section.minimal {
+                            margin-bottom: 40px;
+                        }
+                        
+                        .resume-section-title.minimal {
+                            font-size: 1.1em;
+                            font-weight: 300;
+                            color: #000;
+                            border-bottom: 1px solid #000;
+                            padding-bottom: 10px;
+                            text-transform: uppercase;
+                            letter-spacing: 3px;
+                        }
+                        
+                        .minimal-summary {
+                            margin-bottom: 30px;
+                            line-height: 1.8;
+                        }
+                        
+                        .minimal-item-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            margin-bottom: 15px;
+                            border-bottom: 1px solid #e5e7eb;
+                            padding-bottom: 15px;
+                        }
+                        
+                        .minimal-position {
+                            flex: 1;
+                        }
+                        
+                        .position-title {
+                            font-weight: 500;
+                            color: #000;
+                            margin-bottom: 5px;
+                        }
+                        
+                        .company-name {
+                            color: #666;
+                            font-size: 0.9em;
+                        }
+                        
+                        .minimal-date {
+                            color: #666;
+                            font-size: 0.85em;
+                            font-weight: 300;
+                        }
+                        
+                        .minimal-description {
+                            color: #333;
+                            line-height: 1.6;
+                        }
+                        
+                        .minimal-education-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            margin-bottom: 15px;
+                            border-bottom: 1px solid #e5e7eb;
+                            padding-bottom: 15px;
+                        }
+                        
+                        .minimal-degree {
+                            flex: 1;
+                        }
+                        
+                        .degree-title {
+                            font-weight: 500;
+                            color: #000;
+                            margin-bottom: 5px;
+                        }
+                        
+                        .institution-name {
+                            color: #666;
+                            font-size: 0.9em;
+                        }
+                        
+                        .minimal-education-date {
+                            color: #666;
+                            font-size: 0.85em;
+                            font-weight: 300;
+                        }
+                        
+                        .minimal-skills {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 10px;
+                        }
+                        
+                        .minimal-skill {
+                            background: #f8f9fa;
+                            color: #333;
+                            padding: 8px 12px;
+                            border-radius: 4px;
+                            font-size: 0.85em;
+                            border: 1px solid #e5e7eb;
+                        }
+                        
+                        .minimal-cert-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            margin-bottom: 15px;
+                            border-bottom: 1px solid #e5e7eb;
+                            padding-bottom: 15px;
+                        }
+                        
+                        .minimal-cert-info {
+                            flex: 1;
+                        }
+                        
+                        .cert-name {
+                            font-weight: 500;
+                            color: #000;
+                            margin-bottom: 5px;
+                        }
+                        
+                        .cert-issuer {
+                            color: #666;
+                            font-size: 0.9em;
+                        }
+                        
+                        .cert-id {
+                            color: #666;
+                            font-size: 0.8em;
+                            margin-top: 8px;
+                        }
+                        
+                        .minimal-cert-date {
+                            color: #666;
+                            font-size: 0.85em;
+                            font-weight: 300;
+                        }
+                        
+                        /* Infographic Template Styles */
+                        .resume-header.infographic {
+                            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                            color: white;
+                            padding: 0;
+                            position: relative;
+                            overflow: hidden;
+                        }
+                        
+                        .infographic-header-content {
+                            display: flex;
+                            align-items: center;
+                            gap: 30px;
+                            padding: 40px;
+                        }
+                        
+                        .profile-avatar {
+                            position: relative;
+                        }
+                        
+                        .avatar-circle {
+                            width: 100px;
+                            height: 100px;
+                            background: rgba(255,255,255,0.2);
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            border: 3px solid white;
+                            margin-bottom: 20px;
+                        }
+                        
+                        .avatar-initials {
+                            font-size: 2.5em;
+                            font-weight: bold;
+                            letter-spacing: 2px;
+                        }
+                        
+                        .profile-info {
+                            flex: 1;
+                        }
+                        
+                        .resume-header.infographic .resume-name {
+                            font-size: 2.5em;
+                            margin-bottom: 10px;
+                            color: white;
+                            text-shadow: 0 3px 6px rgba(0,0,0,0.3);
+                        }
+                        
+                        .resume-header.infographic .resume-title {
+                            font-size: 1.3em;
+                            margin-bottom: 20px;
+                            color: rgba(255,255,255,0.9);
+                            font-weight: 300;
+                        }
+                        
+                        .infographic-contact {
+                            display: flex;
+                            gap: 20px;
+                        }
+                        
+                        .infographic-contact .contact-item {
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            background: rgba(255,255,255,0.1);
+                            padding: 10px 16px;
+                            border-radius: 20px;
+                        }
+                        
+                        .infographic-contact .contact-item i {
+                            color: white;
+                            font-size: 1.1em;
+                        }
+                        
+                        .infographic-contact .contact-item span {
+                            color: white;
+                            font-weight: 300;
+                        }
+                        
+                        .resume-section.infographic {
+                            background: rgba(255,255,255,0.05);
+                            padding: 30px;
+                            margin-bottom: 25px;
+                            border-radius: 15px;
+                        }
+                        
+                        .resume-section-title.infographic {
+                            color: #667eea;
+                            font-size: 1.4em;
+                            margin-bottom: 25px;
+                            font-weight: 700;
+                            display: flex;
+                            align-items: center;
+                            gap: 12px;
+                        }
+                        
+                        .section-icon.infographic {
+                            background: #667eea;
+                            color: white;
+                            width: 35px;
+                            height: 35px;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 1.2em;
+                        }
+                        
+                        .infographic-summary {
+                            background: white;
+                            padding: 25px;
+                            border-radius: 10px;
+                            margin-bottom: 25px;
+                        }
+                        
+                        .summary-content {
+                            margin-bottom: 20px;
+                        }
+                        
+                        .profile-stats {
+                            display: flex;
+                            gap: 20px;
+                            justify-content: center;
+                        }
+                        
+                        .stat-circle {
+                            width: 80px;
+                            height: 80px;
+                            background: rgba(102,126,234,0.1);
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            border: 2px solid #667eea;
+                        }
+                        
+                        .stat-number {
+                            font-size: 2em;
+                            font-weight: bold;
+                            color: #667eea;
+                        }
+                        
+                        .stat-label {
+                            font-size: 0.8em;
+                            color: #667eea;
+                            margin-top: 5px;
+                            font-weight: 600;
+                        }
+                        
+                        .infographic-timeline {
+                            position: relative;
+                            padding-left: 30px;
+                        }
+                        
+                        .infographic-timeline::before {
+                            content: '';
+                            position: absolute;
+                            left: 0;
+                            top: 0;
+                            bottom: 0;
+                            width: 2px;
+                            height: 100%;
+                            background: #667eea;
+                        }
+                        
+                        .timeline-item {
+                            position: relative;
+                            margin-bottom: 30px;
+                        }
+                        
+                        .timeline-item::before {
+                            content: '';
+                            position: absolute;
+                            left: -35px;
+                            top: 0;
+                            width: 30px;
+                            height: 2px;
+                            background: #667eea;
+                        }
+                        
+                        .timeline-marker {
+                            position: absolute;
+                            left: -40px;
+                            top: 0;
+                            width: 20px;
+                            height: 20px;
+                            background: #667eea;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            border: 2px solid white;
+                        }
+                        
+                        .timeline-dot {
+                            width: 12px;
+                            height: 12px;
+                            background: white;
+                            border-radius: 50%;
+                            border: 2px solid #667eea;
+                        }
+                        
+                        .timeline-year {
+                            font-weight: bold;
+                            color: #667eea;
+                            font-size: 0.8em;
+                        }
+                        
+                        .timeline-content {
+                            background: white;
+                            padding: 20px;
+                            border-radius: 10px;
+                            margin-left: 20px;
+                            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+                        }
+                        
+                        .timeline-position {
+                            margin-bottom: 10px;
+                        }
+                        
+                        .position-title {
+                            font-weight: 600;
+                            color: #333;
+                            margin-bottom: 5px;
+                        }
+                        
+                        .company-name {
+                            color: #667eea;
+                            font-size: 0.9em;
+                        }
+                        
+                        .timeline-date {
+                            color: #667eea;
+                            font-weight: 600;
+                            font-size: 0.85em;
+                            margin-bottom: 10px;
+                        }
+                        
+                        .timeline-description {
+                            color: #555;
+                            line-height: 1.5;
+                        }
+                        
+                        .infographic-education {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 20px;
+                        }
+                        
+                        .education-milestone {
+                            display: flex;
+                            align-items: center;
+                            gap: 20px;
+                        }
+                        
+                        .milestone-marker {
+                            width: 60px;
+                            height: 60px;
+                            background: #667eea;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            border: 3px solid white;
+                        }
+                        
+                        .milestone-icon {
+                            font-size: 1.5em;
+                            color: white;
+                        }
+                        
+                        .milestone-year {
+                            font-weight: bold;
+                            color: white;
+                            font-size: 0.9em;
+                        }
+                        
+                        .milestone-content {
+                            background: white;
+                            padding: 20px;
+                            border-radius: 10px;
+                            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+                            flex: 1;
+                        }
+                        
+                        .milestone-title {
+                            font-weight: 600;
+                            color: #333;
+                            margin-bottom: 8px;
+                        }
+                        
+                        .milestone-school {
+                            color: #667eea;
+                            font-size: 0.9em;
+                            margin-bottom: 8px;
+                        }
+                        
+                        .milestone-period {
+                            color: #667eea;
+                            font-weight: 600;
+                            font-size: 0.85em;
+                        }
+                        
+                        .infographic-skills {
+                            margin-top: 20px;
+                        }
+                        
+                        .skills-visual {
+                            background: rgba(255,255,255,0.05);
+                            padding: 25px;
+                            border-radius: 10px;
+                        }
+                        
+                        .skill-category {
+                            margin-bottom: 20px;
+                        }
+                        
+                        .skill-category h3 {
+                            color: #667eea;
+                            margin-bottom: 15px;
+                            font-weight: 600;
+                        }
+                        
+                        .skill-bars {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 12px;
+                        }
+                        
+                        .skill-item {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            margin-bottom: 8px;
+                        }
+                        
+                        .skill-name {
+                            font-weight: 600;
+                            color: #333;
+                            flex: 1;
+                        }
+                        
+                        .skill-bar {
+                            width: 100px;
+                            height: 8px;
+                            background: #e5e7eb;
+                            border-radius: 4px;
+                            overflow: hidden;
+                        }
+                        
+                        .skill-progress {
+                            height: 100%;
+                            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+                            border-radius: 4px;
+                            transition: width 0.3s ease;
+                        }
+                        
+                        .infographic-certificates {
+                            display: grid;
+                            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                            gap: 20px;
+                        }
+                        
+                        .achievement-item {
+                            background: white;
+                            padding: 20px;
+                            border-radius: 10px;
+                            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+                            text-align: center;
+                        }
+                        
+                        .achievement-number {
+                            width: 40px;
+                            height: 40px;
+                            background: #667eea;
+                            color: white;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-weight: bold;
+                            font-size: 1.2em;
+                            margin-bottom: 15px;
+                        }
+                        
+                        .achievement-content {
+                            text-align: left;
+                        }
+                        
+                        .achievement-title {
+                            font-weight: 600;
+                            color: #333;
+                            margin-bottom: 8px;
+                        }
+                        
+                        .achievement-issuer {
+                            color: #667eea;
+                            font-size: 0.9em;
+                            margin-bottom: 8px;
+                        }
+                        
+                        .achievement-id {
+                            color: #667eea;
+                            font-size: 0.8em;
+                            margin-top: 8px;
+                        }
+                        
+                        .achievement-date {
+                            color: #667eea;
+                            font-weight: 600;
+                            font-size: 0.85em;
+                        }
+                        
+                        .resume-section {
+                            margin-bottom: 25px;
+                        }
+                        
+                        .resume-section-title {
+                            font-size: 1.3em;
+                            font-weight: bold;
+                            color: #1F2937;
+                            border-bottom: 1px solid #E5E7EB;
+                            padding-bottom: 5px;
+                            margin-bottom: 15px;
+                        }
+                        
+                        .resume-section-title.classic {
+                            font-size: 1.1em;
+                            color: #000;
+                            border-bottom: 2px solid #000;
+                            text-transform: uppercase;
+                            letter-spacing: 1px;
+                            padding-bottom: 3px;
+                            margin-bottom: 12px;
+                        }
+                        
+                        .resume-item {
+                            margin-bottom: 15px;
+                        }
+                        
+                        .resume-item.classic {
+                            margin-bottom: 12px;
+                            padding-left: 10px;
+                            border-left: 3px solid #000;
+                        }
+                        
+                        .resume-item-header {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: flex-start;
+                            margin-bottom: 5px;
+                        }
+                        
+                        .resume-item-title {
+                            font-weight: bold;
+                            color: #1F2937;
+                        }
+                        
+                        .resume-item.classic .resume-item-title {
+                            color: #000;
+                            font-weight: 600;
+                        }
+                        
+                        .resume-item-company {
+                            color: #6B7280;
+                            font-style: italic;
+                        }
+                        
+                        .resume-item.classic .resume-item-company {
+                            color: #374151;
+                            font-style: normal;
+                        }
+                        
+                        .resume-item-date {
+                            color: #6B7280;
+                            font-size: 0.9em;
+                            white-space: nowrap;
+                        }
+                        
+                        .resume-item.classic .resume-item-date {
+                            color: #4B5563;
+                            font-weight: 500;
+                        }
+                        
+                        .resume-item-description {
+                            color: #4B5563;
+                            font-size: 0.95em;
+                        }
+                        
+                        .resume-item.classic .resume-item-description {
+                            color: #374151;
+                            font-size: 0.9em;
+                        }
+                        
+                        .resume-skills {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 8px;
+                        }
+                        
+                        .resume-skills.classic {
+                            gap: 6px;
+                        }
+                        
+                        .skill-tag {
+                            background-color: #EBF5FF;
+                            color: #1E40AF;
+                            padding: 4px 12px;
+                            border-radius: 20px;
+                            font-size: 0.85em;
+                            font-weight: 500;
+                        }
+                        
+                        .skill-tag.classic {
+                            background-color: #F3F4F6;
+                            color: #000;
+                            padding: 3px 8px;
+                            border-radius: 3px;
+                            font-size: 0.8em;
+                            font-weight: 400;
+                            border: 1px solid #D1D5DB;
+                        }
+                        </style>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Tools Section -->
+        <section id="ai-tools" class="content-section hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- AI Tools Panel -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">
+                        <i class="fas fa-robot mr-2 text-blue-600"></i>AI Tools
+                    </h2>
+                    
+                    <!-- Resume Scoring -->
+                    <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-3 text-gray-800">
+                            <i class="fas fa-chart-line mr-2 text-green-600"></i>Resume Score
+                        </h3>
+                        <button onclick="scoreResume()" class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition">
+                            <i class="fas fa-calculator mr-2"></i>Analyze Resume
+                        </button>
+                        <div id="resume-score-result" class="mt-4"></div>
+                    </div>
+
+                    <!-- Job Description Matching -->
+                    <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-3 text-gray-800">
+                            <i class="fas fa-bullseye mr-2 text-purple-600"></i>Job Description Match
+                        </h3>
+                        <textarea id="job-description" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Paste job description here..."></textarea>
+                        <button onclick="matchJobDescription()" class="mt-2 px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition">
+                            <i class="fas fa-search mr-2"></i>Analyze Match
+                        </button>
+                        <div id="job-match-result" class="mt-4"></div>
+                    </div>
+
+                    <!-- Skill Gap Analysis -->
+                    <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-3 text-gray-800">
+                            <i class="fas fa-lightbulb mr-2 text-yellow-600"></i>Skill Gap Analysis
+                        </h3>
+                        <input type="text" id="target-role" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Target role (e.g., Senior Software Engineer)">
+                        <button onclick="analyzeSkillGap()" class="mt-2 px-4 py-2 bg-yellow-600 text-white rounded-md hover:bg-yellow-700 transition">
+                            <i class="fas fa-chart-pie mr-2"></i>Analyze Skills
+                        </button>
+                        <div id="skill-gap-result" class="mt-4"></div>
+                    </div>
+
+                    <!-- Interview Questions -->
+                    <div class="mb-6 p-4 border border-gray-200 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-3 text-gray-800">
+                            <i class="fas fa-question-circle mr-2 text-red-600"></i>Interview Questions
+                        </h3>
+                        <input type="text" id="interview-role" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Job title for interview prep">
+                        <button onclick="generateInterviewQuestions()" class="mt-2 px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition">
+                            <i class="fas fa-graduation-cap mr-2"></i>Generate Questions
+                        </button>
+                        <div id="interview-questions-result" class="mt-4"></div>
+                    </div>
+                </div>
+
+                <!-- AI Results Panel -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">
+                        <i class="fas fa-sparkles mr-2 text-blue-600"></i>AI Insights
+                    </h2>
+                    <div id="ai-insights" class="space-y-4">
+                        <div class="text-center text-gray-500 py-12">
+                            <i class="fas fa-brain text-6xl mb-4"></i>
+                            <p>Use AI tools to get insights about your resume</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cover Letter Section -->
+        <section id="cover-letter" class="content-section hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">
+                    <i class="fas fa-envelope mr-2 text-blue-600"></i>Cover Letter Builder
+                </h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Recipient Name</label>
+                                <input type="text" id="recipient-name" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Hiring Manager">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Company Name</label>
+                                <input type="text" id="company-name" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Company Inc.">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Job Title</label>
+                                <input type="text" id="job-title-cl" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Software Engineer">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Key Requirements</label>
+                                <textarea id="job-requirements" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Key skills and requirements from job description..."></textarea>
+                            </div>
+                            <button onclick="generateCoverLetter()" class="w-full px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+                                <i class="fas fa-magic mr-2"></i>Generate Cover Letter
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="bg-gray-50 rounded-lg p-6">
+                            <h3 class="text-lg font-semibold mb-4 text-gray-800">Cover Letter Preview</h3>
+                            <div id="cover-letter-preview" class="prose max-w-none">
+                                <div class="text-center text-gray-500 py-8">
+                                    <i class="fas fa-file-alt text-4xl mb-3"></i>
+                                    <p>Your cover letter will appear here</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex space-x-2">
+                                <button onclick="exportCoverLetterPDF()" class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition">
+                                    <i class="fas fa-file-pdf mr-2"></i>Export PDF
+                                </button>
+                                <button onclick="copyCoverLetter()" class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition">
+                                    <i class="fas fa-copy mr-2"></i>Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="content-section hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">
+                    <i class="fas fa-chart-line mr-2 text-blue-600"></i>Resume Analytics
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-blue-100">Resume Score</p>
+                                <p class="text-3xl font-bold" id="analytics-score">85</p>
+                            </div>
+                            <i class="fas fa-chart-line text-4xl text-blue-200"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-green-100">Skills Match</p>
+                                <p class="text-3xl font-bold" id="analytics-skills">92%</p>
+                            </div>
+                            <i class="fas fa-cogs text-4xl text-green-200"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-lg p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-purple-100">Experience</p>
+                                <p class="text-3xl font-bold" id="analytics-experience">5+</p>
+                            </div>
+                            <i class="fas fa-briefcase text-4xl text-purple-200"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-orange-100">Projects</p>
+                                <p class="text-3xl font-bold" id="analytics-projects">3</p>
+                            </div>
+                            <i class="fas fa-folder text-4xl text-orange-200"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-gray-800">Strengths</h3>
+                        <div id="strengths-list" class="space-y-2">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <span>Strong technical skills section</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <span>Well-structured experience descriptions</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <span>Professional formatting</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-gray-800">Improvement Areas</h3>
+                        <div id="improvements-list" class="space-y-2">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-exclamation-circle text-yellow-500"></i>
+                                <span>Add more quantifiable achievements</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-exclamation-circle text-yellow-500"></i>
+                                <span>Include more keywords for ATS</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-exclamation-circle text-yellow-500"></i>
+                                <span>Consider adding certifications</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-800">Optimization Tips</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-lg p-4 border border-gray-200">
+                            <h4 class="font-semibold text-gray-800 mb-2">
+                                <i class="fas fa-search mr-2 text-blue-600"></i>ATS Optimization
+                            </h4>
+                            <p class="text-sm text-gray-600">Use standard section headers and include relevant keywords from job descriptions.</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border border-gray-200">
+                            <h4 class="font-semibold text-gray-800 mb-2">
+                                <i class="fas fa-chart-bar mr-2 text-green-600"></i>Quantify Results
+                            </h4>
+                            <p class="text-sm text-gray-600">Add numbers and metrics to show impact (e.g., "Increased efficiency by 30%").</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border border-gray-200">
+                            <h4 class="font-semibold text-gray-800 mb-2">
+                                <i class="fas fa-keyboard mr-2 text-purple-600"></i>Action Verbs
+                            </h4>
+                            <p class="text-sm text-gray-600">Start bullet points with strong action verbs like "Led," "Developed," "Implemented."</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border border-gray-200">
+                            <h4 class="font-semibold text-gray-800 mb-2">
+                                <i class="fas fa-mobile-alt mr-2 text-orange-600"></i>Mobile Friendly
+                            </h4>
+                            <p class="text-sm text-gray-600">Ensure your resume looks good on mobile devices for recruiters viewing on phones.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="portfolio" class="content-section hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Project Form Section -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-2xl font-bold text-gray-800">
+                            <i class="fas fa-briefcase mr-2 text-blue-600"></i>Portfolio Projects
+                        </h2>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Enhanced v2.0</span>
+                    </div>
+                    
+                    <form id="portfolio-form">
+                        <!-- Project Information -->
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Project Name</label>
+                                <input type="text" id="project-name" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="My Awesome Project">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Project Description</label>
+                                <textarea id="project-description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Brief description of your project..."></textarea>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Technologies Used</label>
+                                    <input type="text" id="project-tech" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="React, Node.js, MongoDB">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Project Type</label>
+                                    <select id="project-type" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="">Select Type...</option>
+                                        <option value="web">Web Application</option>
+                                        <option value="mobile">Mobile App</option>
+                                        <option value="desktop">Desktop Software</option>
+                                        <option value="api">API/Backend</option>
+                                        <option value="data">Data Science</option>
+                                        <option value="ml">Machine Learning</option>
+                                        <option value="design">UI/UX Design</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Start Date</label>
+                                    <input type="month" id="project-start" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">End Date</label>
+                                    <input type="month" id="project-end" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Project URL</label>
+                                    <input type="url" id="project-url" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://github.com/username/project">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Live Demo URL</label>
+                                    <input type="url" id="project-demo" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://myproject.com">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Team Size</label>
+                                    <select id="project-team-size" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="">Select...</option>
+                                        <option value="solo">Solo Project</option>
+                                        <option value="small">Small Team (2-5)</option>
+                                        <option value="medium">Medium Team (6-15)</option>
+                                        <option value="large">Large Team (15+)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Project Status</label>
+                                    <select id="project-status" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="">Select...</option>
+                                        <option value="completed">Completed</option>
+                                        <option value="in-progress">In Progress</option>
+                                        <option value="planned">Planned</option>
+                                        <option value="on-hold">On Hold</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Key Features</label>
+                                <textarea id="project-features" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="User authentication, real-time chat, data visualization..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Project Role</label>
+                                <select id="project-role" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">Select Role...</option>
+                                    <option value="lead">Lead Developer</option>
+                                    <option value="senior">Senior Developer</option>
+                                    <option value="junior">Junior Developer</option>
+                                    <option value="fullstack">Full Stack Developer</option>
+                                    <option value="frontend">Frontend Developer</option>
+                                    <option value="backend">Backend Developer</option>
+                                    <option value="designer">UI/UX Designer</option>
+                                    <option value="manager">Project Manager</option>
+                                    <option value="analyst">Data Analyst</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Project Image URL (Optional)</label>
+                                <input type="url" id="project-image" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://example.com/project-image.jpg">
+                            </div>
+                        </div>
+                        
+                        <div class="space-x-2">
+                            <button type="button" onclick="addProject()" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+                                <i class="fas fa-plus mr-2"></i>Add Project
+                            </button>
+                            <button type="button" onclick="clearProjectForm()" class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition">
+                                <i class="fas fa-eraser mr-2"></i>Clear Form
+                            </button>
+                            <button type="button" onclick="exportPortfolio()" class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition">
+                                <i class="fas fa-download mr-2"></i>Export Portfolio
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Projects Preview Section -->
+                <div id="portfolio-preview" class="border border-gray-200 rounded-lg p-6 min-h-[600px]">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">
+                        <i class="fas fa-eye mr-2 text-blue-600"></i>Portfolio Preview
+                    </h3>
+                    <div id="projects-grid" class="grid grid-cols-1 gap-4">
+                        <!-- Projects will be added here dynamically -->
+                        <div class="text-center text-gray-500 py-12">
+                            <i class="fas fa-briefcase text-6xl mb-4"></i>
+                            <p>Add projects to build your portfolio</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Templates Section -->
+        <section id="templates" class="content-section hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">
+                    <i class="fas fa-palette mr-2 text-blue-600"></i>Choose Template
+                </h2>
+                
+                <!-- Free Templates (Available to all users) -->
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-700">Free Templates</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="template-card border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition" onclick="selectTemplate('modern')">
+                            <div class="bg-gray-100 h-40 rounded mb-3 flex items-center justify-center">
+                                <i class="fas fa-file-alt text-4xl text-gray-400"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Modern</h3>
+                            <p class="text-sm text-gray-600">Clean and contemporary design</p>
+                        </div>
+                        
+                        <div class="template-card border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition" onclick="selectTemplate('classic')">
+                            <div class="bg-gray-100 h-40 rounded mb-3 flex items-center justify-center">
+                                <i class="fas fa-file-alt text-4xl text-gray-400"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Classic</h3>
+                            <p class="text-sm text-gray-600">Traditional professional layout</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Premium Templates (Require login) -->
+                <div id="premium-templates" class="hidden">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-700">Premium Templates</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                                
+                        <div class="template-card border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition" onclick="selectTemplate('digital')">
+                            <div class="bg-gray-100 h-40 rounded mb-3 flex items-center justify-center">
+                                <i class="fas fa-laptop-code text-4xl text-gray-400"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Digital</h3>
+                            <p class="text-sm text-gray-600">Modern tech-focused design</p>
+                        </div>
+                        
+                        <div class="template-card border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition" onclick="selectTemplate('executive')">
+                            <div class="bg-gray-100 h-40 rounded mb-3 flex items-center justify-center">
+                                <i class="fas fa-briefcase text-4xl text-gray-400"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Executive</h3>
+                            <p class="text-sm text-gray-600">Professional and sophisticated layout</p>
+                        </div>
+                        
+                        <div class="template-card border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition" onclick="selectTemplate('creative')">
+                            <div class="bg-gray-100 h-40 rounded mb-3 flex items-center justify-center">
+                                <i class="fas fa-palette text-4xl text-gray-400"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Creative</h3>
+                            <p class="text-sm text-gray-600">Bold and artistic design</p>
+                        </div>
+                        
+                        <div class="template-card border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition" onclick="selectTemplate('technical')">
+                            <div class="bg-gray-100 h-40 rounded mb-3 flex items-center justify-center">
+                                <i class="fas fa-code text-4xl text-gray-400"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Technical</h3>
+                            <p class="text-sm text-gray-600">Skills-focused technical layout</p>
+                        </div>
+                        
+                        <div class="template-card border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition" onclick="selectTemplate('academic')">
+                            <div class="bg-gray-100 h-40 rounded mb-3 flex items-center justify-center">
+                                <i class="fas fa-graduation-cap text-4xl text-gray-400"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Academic</h3>
+                            <p class="text-sm text-gray-600">Research-oriented academic style</p>
+                        </div>
+                        
+                        <div class="template-card border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition" onclick="selectTemplate('minimal')">
+                            <div class="bg-gray-100 h-40 rounded mb-3 flex items-center justify-center">
+                                <i class="fas fa-minus text-4xl text-gray-400"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Minimal</h3>
+                            <p class="text-sm text-gray-600">Simple and clean layout</p>
+                        </div>
+                        
+                        <div class="template-card border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition" onclick="selectTemplate('infographic')">
+                            <div class="bg-gray-100 h-40 rounded mb-3 flex items-center justify-center">
+                                <i class="fas fa-chart-bar text-4xl text-gray-400"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-800">Infographic</h3>
+                            <p class="text-sm text-gray-600">Visual and data-driven design</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Login Prompt for Premium Features -->
+                <div id="template-login-prompt" class="hidden bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-info-circle text-blue-600 mr-3"></i>
+                        <div>
+                            <h4 class="font-semibold text-blue-800">Unlock All Templates & Features</h4>
+                            <p class="text-sm text-blue-700">Login to access premium templates, analytics, and advanced AI features.</p>
+                            <button onclick="showSection('login')" class="mt-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+                                <i class="fas fa-sign-in-alt mr-2"></i>Login Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login/Signup Section -->
+        <section id="login" class="content-section hidden">
+            <div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800 text-center">
+                    <i class="fas fa-user-circle mr-2 text-blue-600"></i>Login / Signup
+                </h2>
+                
+                <!-- Login Form -->
+                <div id="login-form">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-700">Welcome Back</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="login-email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input type="password" id="login-password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="••••••••">
+                        </div>
+                        <button onclick="login()" class="w-full px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+                            <i class="fas fa-sign-in-alt mr-2"></i>Login
+                        </button>
+                    </div>
+                    <p class="mt-4 text-center text-sm text-gray-600">
+                        Don't have an account? 
+                        <button onclick="showSignup()" class="text-blue-600 hover:underline">Sign up</button>
+                    </p>
+                </div>
+                
+                <!-- Signup Form -->
+                <div id="signup-form" class="hidden">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-700">Create Account</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="signup-name" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="signup-email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input type="password" id="signup-password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="••••••••">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                            <input type="password" id="signup-confirm-password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="••••••••">
+                        </div>
+                        <button onclick="signup()" class="w-full px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition">
+                            <i class="fas fa-user-plus mr-2"></i>Sign Up
+                        </button>
+                    </div>
+                    <p class="mt-4 text-center text-sm text-gray-600">
+                        Already have an account? 
+                        <button onclick="showLogin()" class="text-blue-600 hover:underline">Login</button>
+                    </p>
+                </div>
+                
+                <div id="auth-message" class="mt-4 text-center text-sm"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 AI Resume & Portfolio Builder. Built with <i class="fas fa-heart text-red-500"></i> for job seekers.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
